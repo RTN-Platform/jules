@@ -1,0 +1,200 @@
+# RTN Supply Scout Agent Configuration
+
+# ClickUp API Configuration
+clickup:
+  api_base_url: "https://api.clickup.com/api/v2"
+  # API token should be set in environment variable: CLICKUP_API_TOKEN
+  team_id: null  # Set your team ID here
+
+  # Pipeline List IDs
+  pipelines:
+    wa_supply:
+      list_id: "901802192084"
+      name: "WA Supply Pipeline"
+      description: "Washington State supplier prospects and opportunities"
+
+    tribe_guide:
+      list_id: "901814522275"
+      name: "Tribe Guide Pipeline"
+      description: "Potential Tribe Guide candidates and partnerships"
+
+    linkedin_leads:
+      list_id: "901814328470"
+      name: "LinkedIn Leads"
+      description: "Leads sourced from LinkedIn research"
+
+  # ClickUp Field Mappings (Custom Fields)
+  # Update these IDs based on your ClickUp workspace setup
+  custom_fields:
+    # Common fields across pipelines
+    company_name:
+      id: null  # Replace with actual field ID
+      type: "text"
+
+    contact_name:
+      id: null
+      type: "text"
+
+    email:
+      id: null
+      type: "text"
+
+    phone:
+      id: null
+      type: "text"
+
+    linkedin_url:
+      id: null
+      type: "url"
+
+    company_website:
+      id: null
+      type: "url"
+
+    source:
+      id: null
+      type: "dropdown"
+      options:
+        - "Claude for Chrome"
+        - "LinkedIn"
+        - "Operator Research"
+        - "Referral"
+        - "Other"
+
+    research_notes:
+      id: null
+      type: "textarea"
+
+    last_contact_date:
+      id: null
+      type: "date"
+
+    next_follow_up:
+      id: null
+      type: "date"
+
+    priority:
+      id: null
+      type: "dropdown"
+      options:
+        - "High"
+        - "Medium"
+        - "Low"
+
+    # WA Supply Pipeline specific fields
+    product_category:
+      id: null
+      type: "dropdown"
+      options:
+        - "Food & Beverage"
+        - "Retail Goods"
+        - "Services"
+        - "Manufacturing"
+        - "Technology"
+        - "Other"
+
+    estimated_value:
+      id: null
+      type: "currency"
+
+    capacity:
+      id: null
+      type: "text"
+
+    # Tribe Guide specific fields
+    expertise_areas:
+      id: null
+      type: "tags"
+
+    availability:
+      id: null
+      type: "dropdown"
+      options:
+        - "Immediate"
+        - "1-3 months"
+        - "3-6 months"
+        - "Future"
+
+    geographic_focus:
+      id: null
+      type: "text"
+
+  # Task Status Mappings
+  statuses:
+    new_lead: "New Lead"
+    researching: "Researching"
+    outreach_pending: "Outreach Pending"
+    contacted: "Contacted"
+    in_discussion: "In Discussion"
+    proposal_sent: "Proposal Sent"
+    negotiating: "Negotiating"
+    closed_won: "Closed Won"
+    closed_lost: "Closed Lost"
+    on_hold: "On Hold"
+
+# Research Parser Configuration
+research_parser:
+  # Keywords to identify different types of research
+  operator_keywords:
+    - "operator"
+    - "business owner"
+    - "entrepreneur"
+    - "founder"
+
+  tribe_guide_keywords:
+    - "tribe guide"
+    - "consultant"
+    - "advisor"
+    - "expert"
+    - "specialist"
+
+  linkedin_keywords:
+    - "linkedin"
+    - "profile"
+    - "connection"
+
+# Email Outreach Configuration
+email_outreach:
+  # Todd's signature style
+  signature: |
+    Best,
+    Todd
+    RTN (Reclaim Tribal Nations)
+
+  # Default CC recipients
+  default_cc: []
+
+  # Email templates path
+  templates_dir: "templates"
+
+# Pipeline Reporting Configuration
+reporting:
+  # Stalled opportunity thresholds (in days)
+  stalled_thresholds:
+    new_lead: 7
+    researching: 14
+    contacted: 21
+    in_discussion: 30
+    proposal_sent: 14
+    negotiating: 30
+
+  # Report formats
+  formats:
+    - "text"
+    - "markdown"
+    - "json"
+
+  # Metrics to track
+  metrics:
+    - "total_opportunities"
+    - "opportunities_by_status"
+    - "opportunities_by_priority"
+    - "stalled_opportunities"
+    - "conversion_rate"
+    - "average_time_in_pipeline"
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/supply_scout.log"
