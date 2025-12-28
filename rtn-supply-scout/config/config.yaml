@@ -8,15 +8,15 @@ clickup:
 
   # Pipeline List IDs
   pipelines:
-    wa_supply:
+    wa_tourism:
       list_id: "901802192084"
-      name: "WA Supply Pipeline"
-      description: "Washington State supplier prospects and opportunities"
+      name: "WA Tourism Pipeline"
+      description: "Western Australia tourism operator prospects and partnerships"
 
-    tribe_guide:
+    partnership_guide:
       list_id: "901814522275"
-      name: "Tribe Guide Pipeline"
-      description: "Potential Tribe Guide candidates and partnerships"
+      name: "Partnership Guide Pipeline"
+      description: "Potential Partnership Guide candidates and consultants"
 
     linkedin_leads:
       list_id: "901814328470"
@@ -81,27 +81,61 @@ clickup:
         - "Medium"
         - "Low"
 
-    # WA Supply Pipeline specific fields
-    product_category:
+    # WA Tourism Pipeline specific fields
+    qualification_score:
       id: null
-      type: "dropdown"
-      options:
-        - "Food & Beverage"
-        - "Retail Goods"
-        - "Services"
-        - "Manufacturing"
-        - "Technology"
-        - "Other"
+      type: "number"
 
-    estimated_value:
+    authenticity_score:
       id: null
-      type: "currency"
+      type: "number"
 
-    capacity:
+    sustainability_score:
+      id: null
+      type: "number"
+
+    online_presence_score:
+      id: null
+      type: "number"
+
+    operational_maturity_score:
+      id: null
+      type: "number"
+
+    strategic_fit_score:
+      id: null
+      type: "number"
+
+    experience_types:
+      id: null
+      type: "tags"
+
+    years_in_operation:
       id: null
       type: "text"
 
-    # Tribe Guide specific fields
+    price_range:
+      id: null
+      type: "text"
+
+    sustainability_certifications:
+      id: null
+      type: "text"
+
+    indigenous_partnerships:
+      id: null
+      type: "dropdown"
+      options:
+        - "Yes - Active"
+        - "Yes - Developing"
+        - "No - Opportunity"
+        - "Unknown"
+
+    awards_credentials:
+      id: null
+      type: "text"
+
+    # Partnership Guide specific fields
     expertise_areas:
       id: null
       type: "tags"
@@ -137,16 +171,18 @@ research_parser:
   # Keywords to identify different types of research
   operator_keywords:
     - "operator"
-    - "business owner"
-    - "entrepreneur"
-    - "founder"
+    - "tourism"
+    - "tour"
+    - "experience"
+    - "qualification score"
 
-  tribe_guide_keywords:
-    - "tribe guide"
+  partnership_guide_keywords:
+    - "partnership guide"
     - "consultant"
     - "advisor"
     - "expert"
     - "specialist"
+    - "sustainable tourism"
 
   linkedin_keywords:
     - "linkedin"
@@ -157,9 +193,9 @@ research_parser:
 email_outreach:
   # Todd's signature style
   signature: |
-    Best,
-    Todd
-    RTN (Reclaim Tribal Nations)
+    Cheers,
+    Todd Murray
+    Resort to Nature
 
   # Default CC recipients
   default_cc: []

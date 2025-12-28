@@ -1,26 +1,53 @@
-Company: Pacific Northwest Coffee Roasters
-Contact: Sarah Johnson
-Email: sarah@pnwcoffee.com
-Phone: (206) 555-1234
-LinkedIn: linkedin.com/in/sarahjohnson
-Website: pnwcoffee.com
-Location: Seattle, WA
-Category: Food & Beverage
-Capacity: 50,000 lbs/month
+Company: Swan Valley Tours
+Contact: Operations Manager
+Email: info@swanvalleytours.com.au
+Phone: +61 8 9274 1199
+Website: swanvalleytours.com.au
+Location: Lathlain, Western Australia
+Years in Operation: 23+ years (established 2001)
+Price Range: $95-$209 per adult
+
+Qualification Score: 72/100
+- Authenticity & Uniqueness: 72%
+- Sustainability Practices: 56%
+- Online Presence Quality: 90%
+- Operational Maturity: 93%
+- Strategic Fit for RTN: 53%
+
+Experience Types: Wine tours, food tastings, river cruises, cultural heritage tours
+Sustainability: No visible certifications, coach-based efficiency
+Awards: National Awards, Sir David Brand Award 2022
 
 Research Notes:
-Pacific Northwest Coffee Roasters is a family-owned specialty coffee roaster
-based in Seattle, Washington. Founded in 2010, they focus on ethically sourced,
-sustainably roasted coffee beans.
+Established 2001 as family business (23+ years in operation). Now part of larger
+Brilliant Travels/SeaLink WA corporate family. Strong cultural/heritage positioning
+for the region.
 
-Key Points:
-- Currently supplies 3 regional grocery chains
-- Strong commitment to sustainability and ethical sourcing
-- Looking to expand distribution to institutional buyers
-- Expressed interest in tribal partnerships during industry event
-- Production capacity allows for additional 20% volume
-- Quality certifications: USDA Organic, Fair Trade, Rainforest Alliance
+Operational Strengths:
+- Professional, modern website with clean design
+- Multiple award-winning credentials
+- Professional team with specialist guides
+- Structured booking system with online payments
+- Both public and private tour options
 
-Contact Sarah indicated they're actively seeking new partnership opportunities
-and would be interested in learning more about RTN's tribal supplier program.
-Priority: High - warm lead, good fit for program.
+Partnership Opportunities:
+1. Sustainability Framework - No eco-tourism positioning despite operational excellence.
+   Coach-based model is efficient but could formalize carbon-neutral options and pursue
+   certifications (EarthCheck, Green Tourism Bureau).
+
+2. Indigenous Partnerships - Swan Valley has Noongar cultural heritage. No evidence of
+   Indigenous partnerships or storytelling integration. Significant untapped opportunity
+   to weave authentic cultural experiences into existing tours.
+
+3. Network Effect - RTN connects operators with conscious travelers who specifically
+   choose experiences that align with their values.
+
+Red Flags:
+- Sustainability gap (no explicit eco-tourism practices or certifications)
+- Part of corporate parent (may have limited autonomy for partnership decisions)
+- No visible Indigenous partnerships despite Noongar heritage in region
+- Alcohol-heavy product mix (all experiences center on wine, beer, spirits)
+
+Strategic Fit: Medium-High priority. Established enough to execute partnerships quickly,
+strong operational foundation, but needs sustainability and cultural tourism development
+to align with RTN values. Low-hanging fruit for partnership development.

@@ -24,50 +24,58 @@ class EmailTemplateGenerator:
         self.config = config or {}
         self.signature = self.config.get("email_outreach", {}).get(
             "signature",
-            "Best,\nTodd\nRTN (Reclaim Tribal Nations)"
+            "Cheers,\nTodd Murray\nResort to Nature"
         )
 
-    def generate_wa_supply_initial_outreach(
+    def generate_wa_tourism_initial_outreach(
         self,
         contact_name: str,
         company_name: str,
-        specific_interest: Optional[str] = None,
-        mutual_connection: Optional[str] = None
+        specific_strength: Optional[str] = None,
+        specific_opportunity: Optional[str] = None
     ) -> str:
         """
-        Generate initial outreach email for WA Supply prospects.
+        Generate initial outreach email for WA Tourism operator prospects.
 
         Args:
             contact_name: Name of the contact
             company_name: Name of the company
-            specific_interest: Specific product/service of interest
-            mutual_connection: Mutual connection to reference
+            specific_strength: Specific strength to highlight
+            specific_opportunity: Specific opportunity area to mention
 
         Returns:
             Email text
         """
-        subject = f"Partnership opportunity with {company_name}"
+        subject = f"Creating Legendary Experiences in {company_name.split()[0]} – Partnership Opportunity"
 
         greeting = f"Hi {contact_name.split()[0]}," if contact_name else "Hi there,"
 
-        # Mutual connection opening
-        if mutual_connection:
-            opening = f"{mutual_connection} mentioned I should connect with you."
-        else:
-            opening = "I came across your work and wanted to reach out."
+        # Opening line
+        opening = f"I've had a chance to explore {company_name}'s offerings, and I've got to say – you've built something genuinely impressive."
 
-        # Specific interest
-        interest_line = ""
-        if specific_interest:
-            interest_line = f"\n\nI'm particularly interested in {specific_interest}."
+        # Specific strength acknowledgment
+        strength_line = ""
+        if specific_strength:
+            strength_line = f" {specific_strength}. That's the real deal."
+
+        # Opportunity positioning
+        opportunity_line = ""
+        if specific_opportunity:
+            opportunity_line = f"\n\nLooking at your setup, I see a real opportunity: {specific_opportunity}. That's where the real differentiation happens."
+        else:
+            opportunity_line = "\n\nHere's what caught my attention: You've nailed the experience side. But I think there's a bigger opportunity ahead – one that could set you apart in a way that really matters."
 
         body = f"""{greeting}
 
-{opening}
+{opening}{strength_line}
 
-I'm Todd with RTN (Reclaim Tribal Nations). We work with Washington tribes to build economic opportunities and strengthen their supply chains. We're always looking to connect with quality local suppliers who share our values.{interest_line}
+I run Resort to Nature, a network of tourism operators who are intentionally building experiences that are good for people and for the places they visit. We work with operators like you who want to lead the conversation on responsible, regenerative tourism. Think sustainability, authentic cultural partnerships, and experiences that guests remember because they made a real difference.{opportunity_line}
 
-Would you be open to a quick conversation about potential partnership opportunities? I'd love to learn more about what you do and see if there's a fit.
+I'm not suggesting you change what's working. I'm suggesting you deepen it.
+
+Would you be open to a quick chat? I'd love to understand your vision for where {company_name} heads next and explore whether a partnership makes sense. No pressure – just a conversation between operators who care about what they do.
+
+Let me know a good time.
 
 {self.signature}"""
 
@@ -76,7 +84,12 @@ Would you be open to a quick conversation about potential partnership opportunit
             "body": body
         }
 
-    def generate_wa_supply_follow_up(
+    # Legacy alias for backwards compatibility
+    def generate_wa_supply_initial_outreach(self, *args, **kwargs):
+        """Legacy method - redirects to tourism outreach"""
+        return self.generate_wa_tourism_initial_outreach(*args, **kwargs)
+
+    def generate_wa_tourism_followup(
         self,
         contact_name: str,
         company_name: str,
@@ -84,7 +97,7 @@ Would you be open to a quick conversation about potential partnership opportunit
         days_since_contact: Optional[int] = None
     ) -> str:
         """
-        Generate follow-up email for WA Supply prospects.
+        Generate follow-up email for WA Tourism operator prospects.
 
         Args:
             contact_name: Name of the contact
@@ -110,7 +123,7 @@ Would you be open to a quick conversation about potential partnership opportunit
 
 I know you're busy.{context}
 
-We're working on some exciting projects with tribal partners and I think {company_name} could be a great fit.
+I think there's real potential for what Resort to Nature could bring to {company_name} – from sustainability frameworks to Indigenous partnerships to connecting with conscious travelers who specifically seek out experiences aligned with their values.
 
 Do you have 15 minutes this week or next for a quick call?
 
@@ -121,7 +134,12 @@ Do you have 15 minutes this week or next for a quick call?
             "body": body
         }
 
-    def generate_tribe_guide_initial_outreach(
+    # Legacy alias for backwards compatibility
+    def generate_wa_supply_follow_up(self, *args, **kwargs):
+        """Legacy method - redirects to tourism followup"""
+        return self.generate_wa_tourism_followup(*args, **kwargs)
+
+    def generate_partnership_guide_initial_outreach(
         self,
         candidate_name: str,
         expertise_area: str,
@@ -129,7 +147,7 @@ Do you have 15 minutes this week or next for a quick call?
         referral_source: Optional[str] = None
     ) -> str:
         """
-        Generate initial outreach email for Tribe Guide candidates.
+        Generate initial outreach email for Partnership Guide candidates.
 
         Args:
             candidate_name: Name of the candidate
@@ -140,7 +158,7 @@ Do you have 15 minutes this week or next for a quick call?
         Returns:
             Email text
         """
-        subject = f"Tribe Guide opportunity - {expertise_area}"
+        subject = f"Partnership Guide opportunity - {expertise_area}"
         greeting = f"Hi {candidate_name.split()[0]},"
 
         # Referral opening
@@ -152,15 +170,15 @@ Do you have 15 minutes this week or next for a quick call?
         # Project context
         project_line = ""
         if specific_project:
-            project_line = f"\n\nWe're currently working on {specific_project}, and your expertise in {expertise_area} would be valuable."
+            project_line = f"\n\nWe're currently working with {specific_project}, and your expertise in {expertise_area} would be valuable."
 
         body = f"""{greeting}
 
 {opening}
 
-I'm Todd with RTN. We run a Tribe Guide program that connects tribes with experienced professionals who can help them navigate economic development, governance, and business challenges.{project_line}
+I'm Todd with Resort to Nature. We run a Partnership Guide program that connects tourism operators with experienced professionals who can help them navigate sustainability transitions, Indigenous partnerships, and authentic tourism development.{project_line}
 
-Your experience in {expertise_area} aligns well with what several of our tribal partners are looking for. Would you be interested in learning more about how you could contribute?
+Your experience in {expertise_area} aligns well with what several of our operator partners are looking for. Would you be interested in learning more about how you could contribute?
 
 Happy to set up a quick call to discuss.
 
@@ -171,35 +189,40 @@ Happy to set up a quick call to discuss.
             "body": body
         }
 
-    def generate_tribe_guide_follow_up(
+    # Legacy alias for backwards compatibility
+    def generate_tribe_guide_initial_outreach(self, *args, **kwargs):
+        """Legacy method - redirects to partnership guide outreach"""
+        return self.generate_partnership_guide_initial_outreach(*args, **kwargs)
+
+    def generate_partnership_guide_follow_up(
         self,
         candidate_name: str,
         expertise_area: str,
         specific_need: Optional[str] = None
     ) -> str:
         """
-        Generate follow-up email for Tribe Guide candidates.
+        Generate follow-up email for Partnership Guide candidates.
 
         Args:
             candidate_name: Name of the candidate
             expertise_area: Their area of expertise
-            specific_need: Specific tribal need to mention
+            specific_need: Specific operator need to mention
 
         Returns:
             Email text
         """
-        subject = f"Re: Tribe Guide opportunity"
+        subject = f"Re: Partnership Guide opportunity"
         greeting = f"Hi {candidate_name.split()[0]},"
 
         need_line = ""
         if specific_need:
-            need_line = f"\n\nOne of our tribal partners just expressed a need for {specific_need}, and I immediately thought of you."
+            need_line = f"\n\nOne of our tourism operator partners just expressed a need for {specific_need}, and I immediately thought of you."
 
         body = f"""{greeting}
 
-Wanted to circle back on the Tribe Guide opportunity.{need_line}
+Wanted to circle back on the Partnership Guide opportunity.{need_line}
 
-Your {expertise_area} background would make a real difference for tribes working to build their economic capacity. The time commitment is flexible and the work is meaningful.
+Your {expertise_area} background would make a real difference for operators working to build more sustainable and culturally authentic tourism experiences. The time commitment is flexible and the work is meaningful.
 
 Are you interested in exploring this further?
 
@@ -209,6 +232,11 @@ Are you interested in exploring this further?
             "subject": subject,
             "body": body
         }
+
+    # Legacy alias for backwards compatibility
+    def generate_tribe_guide_follow_up(self, *args, **kwargs):
+        """Legacy method - redirects to partnership guide followup"""
+        return self.generate_partnership_guide_follow_up(*args, **kwargs)
 
     def generate_linkedin_connection_message(
         self,
@@ -230,13 +258,13 @@ Are you interested in exploring this further?
         greeting = f"Hi {lead_name.split()[0]},"
 
         if common_ground:
-            message = f"{greeting} I noticed {common_ground}. I work with RTN helping tribes build economic opportunities. Would love to connect!"
+            message = f"{greeting} I noticed {common_ground}. I work with Resort to Nature building sustainable tourism partnerships. Would love to connect!"
         else:
-            message = f"{greeting} I'm Todd with RTN. We support tribal economic development in WA. I'd love to connect and learn about your work!"
+            message = f"{greeting} I'm Todd with Resort to Nature. We support sustainable tourism operators in WA. I'd love to connect and learn about your work!"
 
         # Ensure message is under LinkedIn's 300 character limit
         if len(message) > 300:
-            message = f"Hi {lead_name.split()[0]}, I'm Todd with RTN working on tribal economic development. Would love to connect!"
+            message = f"Hi {lead_name.split()[0]}, I'm Todd with Resort to Nature working on sustainable tourism partnerships. Would love to connect!"
 
         return message
 
@@ -263,7 +291,7 @@ Are you interested in exploring this further?
 
 Thanks for connecting!
 
-I work with RTN (Reclaim Tribal Nations) - we're building partnerships between Washington tribes and local businesses. {value_proposition}
+I work with Resort to Nature - we're building a network of tourism operators committed to sustainable, culturally authentic experiences. {value_proposition}
 
 I'd love to learn more about {company} and explore if there are ways we could work together. Open to a quick call?
 
