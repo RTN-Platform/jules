@@ -1,6 +1,6 @@
 # RTN Supply Scout Agent
 
-An intelligent business development pipeline manager for RTN (Reclaim Tribal Nations) that processes research, manages ClickUp tasks, and automates outreach workflows.
+An intelligent business development pipeline manager for Resort to Nature (RTN) – The World's Nature Travel Platform – that processes research, manages ClickUp tasks, and automates outreach workflows.
 
 ## Overview
 
@@ -14,8 +14,8 @@ The RTN Supply Scout Agent streamlines business development operations by:
 ## Features
 
 ### Three Pipeline Management
-1. **WA Supply Pipeline** - Washington State supplier prospects
-2. **Tribe Guide Pipeline** - Potential consultants and advisors
+1. **WA Supply Pipeline** - Western Australia nature operator prospects
+2. **Tribe Guide Pipeline** - Content creators, travel professionals, and local experts
 3. **LinkedIn Leads** - Leads from LinkedIn research
 
 ### Automated Research Processing
@@ -240,45 +240,53 @@ The parser looks for structured information in research text. Here are examples:
 ### Operator Research Example
 
 ```
-Company: Pacific Northwest Coffee Roasters
+Operator: Ningaloo Discovery Tours
 Contact: Sarah Johnson
-Email: sarah@pnwcoffee.com
-Phone: (206) 555-1234
+Email: sarah@ningaloodiscovery.com.au
+Phone: +61 8 9949 1234
 LinkedIn: linkedin.com/in/sarahjohnson
-Website: pnwcoffee.com
-Location: Seattle, WA
-Category: Food & Beverage
-Capacity: 50,000 lbs/month
+Website: ningaloodiscovery.com.au
+Location: Exmouth, WA
+Region: Australia's Coral Coast
+Operator Type: Commercial
+Category: Marine Wildlife Tours
 
-Notes: Family-owned coffee roaster with strong sustainability focus.
-Interested in tribal partnerships. Currently supplies 3 regional chains.
+Notes: Family-owned tour operator specializing in whale shark encounters.
+Strong sustainability focus, eco-certified. Capacity 24 guests/day.
+Perfect fit for RTN's curated nature experiences.
 ```
 
 ### Tribe Guide Candidate Example
 
 ```
 Candidate: Michael Chen
-Email: mchen@consulting.com
+Email: mchen@travelcreator.com
 LinkedIn: linkedin.com/in/michaelchen
-Expertise: Economic Development, Grant Writing, Strategic Planning
+Instagram: @wanderdownunder
+Guide Type: Content Creator
+Audience Size: 45,000
+Expertise: Nature Photography, Sustainable Travel, Wildlife
 Availability: Immediate
-Geographic: Pacific Northwest
+Geographic Focus: Western Australia
 
-Notes: 15 years experience in tribal economic development.
-Previously worked with 8 tribes. Strong track record with federal grants.
+Notes: Perth-based travel content creator with strong WA following.
+Focuses on eco-tourism and conservation. Perfect fit for Tribe Guide program.
+Engaged audience genuinely interested in authentic nature experiences.
 ```
 
 ### LinkedIn Lead Example
 
 ```
 Name: Jennifer Williams
-Company: Northwest Manufacturing Inc.
-Title: VP of Operations
-Location: Tacoma, WA
+Company: Tourism Western Australia
+Title: Regional Partnerships Manager
+Location: Perth, WA
 LinkedIn: linkedin.com/in/jenniferwilliams
+RTN Fit: DMO/Government
 
-Notes: Decision maker for supplier relationships.
-Company has stated commitment to working with tribal businesses.
+Notes: Strategic contact for regional tourism partnerships.
+Could facilitate connections with operators across all WA regions.
+Perfect connector for RTN's marketplace expansion.
 ```
 
 ## Project Structure
@@ -321,7 +329,7 @@ All generated emails follow Todd's authentic voice:
 > "I hope this email finds you well. I wanted to reach out regarding a potential synergistic partnership opportunity that could provide mutual value creation..."
 
 ✅ **Todd's voice:**
-> "Hi Sarah, I came across your work and wanted to reach out. I'm Todd with RTN - we work with Washington tribes to build economic opportunities. Would you be open to a quick conversation?"
+> "Hi Sarah, I came across your operation while researching nature experiences in the South West. I'm Todd, founder of Resort to Nature. We're building a curated marketplace for authentic nature experiences across Western Australia. Would you be open to a quick conversation?"
 
 ## Reporting Metrics
 
@@ -391,11 +399,11 @@ mypy src/
 
 ## Contributing
 
-This is an internal RTN tool. For questions or suggestions, contact Todd.
+This is an internal RTN tool. For questions or suggestions, contact Todd Murray (todd@resorttonature.com).
 
 ## License
 
-Internal use only - RTN (Reclaim Tribal Nations)
+Internal use only - Resort to Nature
 
 ## Support
 

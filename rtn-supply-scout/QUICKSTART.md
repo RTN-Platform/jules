@@ -44,7 +44,7 @@ python src/agent.py process examples/sample_linkedin_research.txt
 ```bash
 python src/agent.py email wa_supply_initial \
   --contact-name "Sarah Johnson" \
-  --company "Pacific Northwest Coffee Roasters"
+  --operator-name "Ningaloo Discovery Tours"
 ```
 
 ## 5. View Pipeline Report
@@ -95,7 +95,7 @@ python src/agent.py stalled wa_supply
 # Generate follow-up email
 python src/agent.py email wa_supply_followup \
   --contact-name "Contact Name" \
-  --company "Company Name"
+  --operator-name "Operator Name"
 ```
 
 ## Tips

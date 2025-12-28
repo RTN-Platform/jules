@@ -1,200 +1,344 @@
 # RTN Supply Scout Agent Configuration
+# Resort to Nature - The World's Nature Travel Platform
 
-# ClickUp API Configuration
+# ============================================================================
+# CLICKUP API SETTINGS
+# ============================================================================
 clickup:
   api_base_url: "https://api.clickup.com/api/v2"
-  # API token should be set in environment variable: CLICKUP_API_TOKEN
-  team_id: null  # Set your team ID here
+  workspace_id: "9018356684"
 
   # Pipeline List IDs
   pipelines:
     wa_supply:
       list_id: "901802192084"
       name: "WA Supply Pipeline"
-      description: "Washington State supplier prospects and opportunities"
+      description: "Western Australia operator supply onboarding"
 
     tribe_guide:
       list_id: "901814522275"
       name: "Tribe Guide Pipeline"
-      description: "Potential Tribe Guide candidates and partnerships"
+      description: "Tribe Guide recruitment and onboarding"
 
     linkedin_leads:
       list_id: "901814328470"
       name: "LinkedIn Leads"
-      description: "Leads sourced from LinkedIn research"
+      description: "LinkedIn-sourced partner leads"
 
-  # ClickUp Field Mappings (Custom Fields)
-  # Update these IDs based on your ClickUp workspace setup
-  custom_fields:
-    # Common fields across pipelines
-    company_name:
-      id: null  # Replace with actual field ID
-      type: "text"
+# ============================================================================
+# CUSTOM FIELD MAPPINGS
+# ============================================================================
+custom_fields:
 
-    contact_name:
-      id: null
-      type: "text"
-
-    email:
-      id: null
-      type: "text"
-
-    phone:
-      id: null
-      type: "text"
-
-    linkedin_url:
-      id: null
-      type: "url"
-
-    company_website:
-      id: null
-      type: "url"
-
+  # WA Supply Pipeline Fields
+  wa_supply:
+    qualification_score:
+      id: "3ec09d3e-adc1-498e-bd7d-2fe57156a63a"
+      type: "number"
+    region:
+      id: "2a0da84a-d487-4cfc-bfe7-b3b529375085"
+      type: "drop_down"
+      options:
+        north_west: "f95004a2-5dac-4db2-9812-ea8b5b094e15"
+        coral_coast: "11ca5327-ddd1-40b4-8cd5-dfdcdfc50ed1"
+        golden_outback: "ae10a6aa-b57b-461b-82c6-7e0a6fc222b5"
+        south_west: "1a45f1a9-9255-4998-8659-f39a17953e5b"
+        perth_region: "24f27825-6f90-46b2-b223-681db329dd34"
+    operator_type:
+      id: "fd85693e-1613-4144-b64d-1112424cdf09"
+      type: "drop_down"
+      options:
+        commercial: "b563d8a3-58a7-486f-bb31-2d5e3cf8ab05"
+        conservation: "ef716468-1756-44b1-aeae-1283845bfb7b"
+        indigenous: "ed53769e-8a2d-4cee-a141-7e029223f9bb"
     source:
-      id: null
-      type: "dropdown"
+      id: "12c04b43-4344-480a-9044-66293522d1d0"
+      type: "drop_down"
       options:
-        - "Claude for Chrome"
-        - "LinkedIn"
-        - "Operator Research"
-        - "Referral"
-        - "Other"
-
-    research_notes:
-      id: null
-      type: "textarea"
-
-    last_contact_date:
-      id: null
+        linkedin: "2f4218a4-ca4d-43a0-8e08-d500b9353325"
+        web_research: "b51cea9d-9336-4e3d-8e5f-6bae3a073ae0"
+        referral: "d6d4fcc3-9e28-42bb-a61d-9e83ba7054cd"
+        directory: "fa816eaf-8558-48bd-a1ea-50909e20ce1d"
+        tripadvisor: "bd41e5e9-ab03-43e5-9934-391dcfd12582"
+        google_maps: "36c067a1-71e9-4d47-989b-df7ed8fd00a9"
+    research_date:
+      id: "f9ed1fa2-d363-4cec-b33f-65aec55194ed"
       type: "date"
-
-    next_follow_up:
-      id: null
-      type: "date"
-
-    priority:
-      id: null
-      type: "dropdown"
+    linkedin:
+      id: "e6e8d89c-e36e-4cc1-8481-6870e0c24f05"
+      type: "url"
+    website:
+      id: "1306bdca-d01f-4672-a10d-a4a273eb2d82"
+      type: "url"
+    email:
+      id: "52d55a71-7095-48b0-810d-ad11a6f60368"
+      type: "email"
+    phone:
+      id: "846fe710-f9ea-433a-a589-fc74f4453aec"
+      type: "phone"
+    contact:
+      id: "df8baac1-cc7a-49c5-84e6-964c32ddbf1f"
+      type: "text"
+    lead_priority:
+      id: "e2172f2f-025a-46f1-9a38-5e8533f9dede"
+      type: "drop_down"
       options:
-        - "High"
-        - "Medium"
-        - "Low"
-
-    # WA Supply Pipeline specific fields
-    product_category:
-      id: null
-      type: "dropdown"
-      options:
-        - "Food & Beverage"
-        - "Retail Goods"
-        - "Services"
-        - "Manufacturing"
-        - "Technology"
-        - "Other"
-
-    estimated_value:
-      id: null
+        high: "0594769c-5bd0-46de-bad9-555c78b302bc"
+        medium: "962ad51f-fb52-45b3-a2d6-12844c783aec"
+        low: "8217ae07-1220-4783-811b-4377562e4fee"
+    lead_score:
+      id: "8537e3d5-db59-492e-a33f-07afb92b1ffb"
+      type: "number"
+    opportunity_value:
+      id: "d65f0520-cd5c-4edd-9b9b-275fc9047d06"
       type: "currency"
-
-    capacity:
-      id: null
-      type: "text"
-
-    # Tribe Guide specific fields
-    expertise_areas:
-      id: null
-      type: "tags"
-
-    availability:
-      id: null
-      type: "dropdown"
+    engagement:
+      id: "55d02990-b0e7-4e1c-adea-dcbdeb2f1115"
+      type: "drop_down"
       options:
-        - "Immediate"
-        - "1-3 months"
-        - "3-6 months"
-        - "Future"
+        active: "5dbcc5af-8582-4c1c-ad44-7c959ba97ffb"
+        inactive: "f7293a1d-1409-4fd7-aadf-b77037c2db47"
+        at_risk: "294a8332-dfd5-47e4-b3b8-bd2959179546"
+    last_touched:
+      id: "8f8fe5a8-3236-43ad-8f6b-23383ed67dbe"
+      type: "date"
+    close_date:
+      id: "4c87714c-a4f5-4d6e-947d-ba21a4902e32"
+      type: "date"
 
-    geographic_focus:
-      id: null
+  # Tribe Guide Pipeline Fields
+  tribe_guide:
+    guide_fit_score:
+      id: "e7de2c3f-cc10-476f-8a58-105390995d45"
+      type: "number"
+    guide_type:
+      id: "c7b1ef31-0001-42c0-a8c7-202c59467e87"
+      type: "drop_down"
+      options:
+        content_creator: "b0bfe656-b0c4-4f25-b2e6-588a48230f16"
+        travel_professional: "6284d08c-dbb7-4faa-bee7-0fc9f72dc1b6"
+        community_leader: "74c663e2-674e-44bc-a3bb-f05446d80c58"
+        corporate_connector: "ede92391-b8a3-40b7-b5f3-0cfca0ce942a"
+        local_expert: "cec65ac1-de17-48ea-8d21-6958813de04c"
+    audience_size:
+      id: "6186e20a-3262-4ef7-b2c4-71acf863e168"
+      type: "number"
+    contact_email:
+      id: "477494d2-a266-4065-9bc1-36df76639710"
+      type: "email"
+    phone:
+      id: "49985867-eb13-4ea6-a27f-1f8abba70d9b"
+      type: "phone"
+    website:
+      id: "1306bdca-d01f-4672-a10d-a4a273eb2d82"
+      type: "url"
+    linkedin:
+      id: "e6e8d89c-e36e-4cc1-8481-6870e0c24f05"
+      type: "url"
+    instagram:
+      id: "1e182607-de96-4bd4-9618-ca6a7d6a66c5"
+      type: "url"
+    facebook:
+      id: "36cc2aac-0c20-46c9-8172-934cb704a687"
+      type: "url"
+    tiktok:
+      id: "dd26778a-6ca3-479f-b0d4-c677818674c8"
+      type: "url"
+    youtube:
+      id: "6934f8b3-5ed3-46c1-813b-31268cd4301e"
+      type: "url"
+    source:
+      id: "849d78d0-07a8-479b-996e-3f4e8e0ecc94"
+      type: "drop_down"
+      options:
+        linkedin: "ecce9655-f96d-4685-bd2c-106ecb8e9ca7"
+        instagram: "220312d1-d948-422d-bb91-3a0f62906ebd"
+        facebook: "e0ae6d1f-8a7d-4d71-a7fb-568ff1855581"
+        tiktok: "356b5c24-a435-4930-86a9-6d06846c5e5d"
+        youtube: "f2a94e79-6a19-4ede-ad3d-9128f7593815"
+        referral: "70e42d81-94ef-4c46-81a7-1a01c2796b11"
+        web_research: "d800c34a-9085-46df-a25e-bf4584eed4b5"
+        event_networking: "024260d6-e62a-47f0-93c8-1de348fbe79e"
+    research_date:
+      id: "1ff3aedd-e877-41fb-be35-d3caf3ab31e5"
+      type: "date"
+
+  # LinkedIn Leads Fields
+  linkedin_leads:
+    relevance_score:
+      id: "293687b6-5710-474d-b93f-bb61bb977be3"
+      type: "number"
+    rtn_fit:
+      id: "398f86fe-91be-479a-9eea-8c78c887dab4"
+      type: "drop_down"
+      options:
+        operator_partner: "3e24f8d4-d9ee-4b27-870c-b1fa972085ba"
+        tribe_guide_candidate: "c6d7fec8-849c-4ef3-915f-48fef33340db"
+        strategic_connector: "5114a082-6cec-49e7-9b5e-f221539553db"
+        dmo_government: "d498f5db-3d85-45a5-aa1a-3f8928e26886"
+        not_relevant: "3ac3f15d-dab0-46cf-bb5d-11f77293f2c8"
+    linkedin:
+      id: "e6e8d89c-e36e-4cc1-8481-6870e0c24f05"
+      type: "url"
+    email:
+      id: "52d55a71-7095-48b0-810d-ad11a6f60368"
+      type: "email"
+    contact:
+      id: "df8baac1-cc7a-49c5-84e6-964c32ddbf1f"
       type: "text"
+    engagement:
+      id: "55d02990-b0e7-4e1c-adea-dcbdeb2f1115"
+      type: "drop_down"
+      options:
+        active: "5dbcc5af-8582-4c1c-ad44-7c959ba97ffb"
+        inactive: "f7293a1d-1409-4fd7-aadf-b77037c2db47"
+        at_risk: "294a8332-dfd5-47e4-b3b8-bd2959179546"
+    last_touched:
+      id: "8f8fe5a8-3236-43ad-8f6b-23383ed67dbe"
+      type: "date"
 
-  # Task Status Mappings
-  statuses:
-    new_lead: "New Lead"
-    researching: "Researching"
-    outreach_pending: "Outreach Pending"
-    contacted: "Contacted"
-    in_discussion: "In Discussion"
-    proposal_sent: "Proposal Sent"
-    negotiating: "Negotiating"
-    closed_won: "Closed Won"
-    closed_lost: "Closed Lost"
-    on_hold: "On Hold"
+# ============================================================================
+# TOURISM WA REGIONS (Official)
+# ============================================================================
+regions:
+  north_west:
+    name: "Australia's North West"
+    destinations: ["Broome", "Kimberley", "Pilbara"]
+  coral_coast:
+    name: "Australia's Coral Coast"
+    destinations: ["Kalbarri", "Exmouth", "Ningaloo", "Geraldton"]
+  golden_outback:
+    name: "Australia's Golden Outback"
+    destinations: ["Kalgoorlie", "Esperance", "inland regions"]
+  south_west:
+    name: "Australia's South West"
+    destinations: ["Margaret River", "Albany", "Bunbury", "Busselton"]
+  perth_region:
+    name: "Experience Perth"
+    destinations: ["Perth", "Fremantle", "Rottnest", "Perth Hills", "Swan Valley"]
 
-# Research Parser Configuration
-research_parser:
-  # Keywords to identify different types of research
-  operator_keywords:
-    - "operator"
-    - "business owner"
-    - "entrepreneur"
-    - "founder"
+# ============================================================================
+# PIPELINE STATUS DEFINITIONS
+# ============================================================================
+statuses:
+  wa_supply:
+    - lead_identified
+    - initial_contact
+    - discovery_scheduled
+    - discovery_complete
+    - proposal_sent
+    - negotiation
+    - contract_sent
+    - onboarding_active
+    - content_capture
+    - live_on_platform
 
-  tribe_guide_keywords:
-    - "tribe guide"
-    - "consultant"
-    - "advisor"
-    - "expert"
-    - "specialist"
+  tribe_guide:
+    - lead_identified
+    - discovery_call
+    - onboarding_week_1_2
+    - onboarding_week_3_4
+    - onboarding_week_5_6
+    - activation
+    - active_guide
 
-  linkedin_keywords:
-    - "linkedin"
-    - "profile"
-    - "connection"
+  linkedin_leads:
+    - new
+    - contacted
+    - responded
+    - qualified
+    - converted
+    - not_relevant
 
-# Email Outreach Configuration
-email_outreach:
-  # Todd's signature style
-  signature: |
-    Best,
-    Todd
-    RTN (Reclaim Tribal Nations)
+# ============================================================================
+# STALLED OPPORTUNITY THRESHOLDS (days)
+# ============================================================================
+stall_thresholds:
+  wa_supply:
+    lead_identified: 5
+    initial_contact: 5
+    discovery_scheduled: 7
+    discovery_complete: 7
+    proposal_sent: 10
+    negotiation: 10
+    contract_sent: 14
+    onboarding_active: 14
 
-  # Default CC recipients
-  default_cc: []
+  tribe_guide:
+    lead_identified: 5
+    discovery_call: 7
+    onboarding_week_1_2: 14
+    onboarding_week_3_4: 14
+    onboarding_week_5_6: 14
+    activation: 7
 
-  # Email templates path
-  templates_dir: "templates"
+  linkedin_leads:
+    new: 3
+    contacted: 5
+    responded: 7
+    qualified: 10
 
-# Pipeline Reporting Configuration
+# ============================================================================
+# ESCALATION RULES
+# ============================================================================
+escalations:
+  deal_value_threshold: 10000  # AUD
+  escalate_categories:
+    - government
+    - dmo
+    - indigenous
+  notify_email: "todd@resorttonature.com"
+
+# ============================================================================
+# EMAIL SIGNATURE
+# ============================================================================
+email_signature:
+  name: "Todd Murray"
+  title: "Founder"
+  company: "Resort to Nature"
+  tagline: "The World's Nature Travel Platform"
+  email: "todd@resorttonature.com"
+  website: "https://resorttonature.com"
+
+# ============================================================================
+# TODD'S VOICE GUIDELINES
+# ============================================================================
+voice_guidelines:
+  tone:
+    - "Warm but purposeful"
+    - "Relationship-first, not transactional"
+    - "Confident about vision, not arrogant"
+    - "Respectful of operator expertise"
+    - "Direct about mutual benefit"
+
+  structure:
+    - "Personal hook (specific to them)"
+    - "RTN value prop (brief)"
+    - "Clear ask"
+    - "Easy response path"
+
+  avoid:
+    - "Generic OTA language"
+    - "Overselling or pressure tactics"
+    - "Industry jargon"
+    - "Long paragraphs"
+    - "Vague promises"
+
+# ============================================================================
+# REPORTING SETTINGS
+# ============================================================================
 reporting:
-  # Stalled opportunity thresholds (in days)
-  stalled_thresholds:
-    new_lead: 7
-    researching: 14
-    contacted: 21
-    in_discussion: 30
-    proposal_sent: 14
-    negotiating: 30
+  sprint_duration_weeks: 4
+  targets:
+    h1_2026:
+      wa_operators: 100
+      tribe_guides: 20
+      gmv: 75000
+      bookings: 250
 
-  # Report formats
-  formats:
-    - "text"
-    - "markdown"
-    - "json"
-
-  # Metrics to track
   metrics:
-    - "total_opportunities"
-    - "opportunities_by_status"
-    - "opportunities_by_priority"
-    - "stalled_opportunities"
-    - "conversion_rate"
-    - "average_time_in_pipeline"
-
-# Logging Configuration
-logging:
-  level: "INFO"
-  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
-  file: "logs/supply_scout.log"
+    - pipeline_velocity
+    - conversion_rate
+    - response_rate
+    - stalled_count
+    - regional_distribution

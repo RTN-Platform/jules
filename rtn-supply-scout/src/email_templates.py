@@ -24,50 +24,55 @@ class EmailTemplateGenerator:
         self.config = config or {}
         self.signature = self.config.get("email_outreach", {}).get(
             "signature",
-            "Best,\nTodd\nRTN (Reclaim Tribal Nations)"
+            "Todd Murray\nFounder, Resort to Nature\nThe World's Nature Travel Platform"
         )
 
     def generate_wa_supply_initial_outreach(
         self,
         contact_name: str,
-        company_name: str,
-        specific_interest: Optional[str] = None,
+        operator_name: str,
+        region: Optional[str] = None,
+        specific_hook: Optional[str] = None,
         mutual_connection: Optional[str] = None
     ) -> str:
         """
-        Generate initial outreach email for WA Supply prospects.
+        Generate initial outreach email for WA operator prospects.
 
         Args:
             contact_name: Name of the contact
-            company_name: Name of the company
-            specific_interest: Specific product/service of interest
+            operator_name: Name of the operator
+            region: Western Australia region
+            specific_hook: Specific aspect that caught attention
             mutual_connection: Mutual connection to reference
 
         Returns:
             Email text
         """
-        subject = f"Partnership opportunity with {company_name}"
+        subject = f"Connecting {operator_name} with nature travellers who value authenticity"
 
         greeting = f"Hi {contact_name.split()[0]}," if contact_name else "Hi there,"
 
-        # Mutual connection opening
+        # Build opening line
         if mutual_connection:
             opening = f"{mutual_connection} mentioned I should connect with you."
+        elif region and specific_hook:
+            opening = f"I came across {operator_name} while researching standout nature experiences in {region}, and I was genuinely impressed by {specific_hook}."
+        elif region:
+            opening = f"I came across {operator_name} while researching nature experiences in {region}."
         else:
-            opening = "I came across your work and wanted to reach out."
-
-        # Specific interest
-        interest_line = ""
-        if specific_interest:
-            interest_line = f"\n\nI'm particularly interested in {specific_interest}."
+            opening = f"I came across {operator_name} and was impressed by what you offer."
 
         body = f"""{greeting}
 
 {opening}
 
-I'm Todd with RTN (Reclaim Tribal Nations). We work with Washington tribes to build economic opportunities and strengthen their supply chains. We're always looking to connect with quality local suppliers who share our values.{interest_line}
+I'm Todd, founder of Resort to Nature. We're building a curated marketplace that connects discerning travellers with authentic, sustainable nature experiences across Western Australia. Rather than the typical OTA approach, we focus on quality over quantity – featuring operators who deliver genuinely memorable experiences.
 
-Would you be open to a quick conversation about potential partnership opportunities? I'd love to learn more about what you do and see if there's a fit.
+{operator_name} looks like exactly the kind of partner we'd love to work with.
+
+Would you be open to a quick conversation to explore whether there's a fit? I'd love to learn more about what makes your operation unique.
+
+Warm regards,
 
 {self.signature}"""
 
@@ -79,23 +84,23 @@ Would you be open to a quick conversation about potential partnership opportunit
     def generate_wa_supply_follow_up(
         self,
         contact_name: str,
-        company_name: str,
+        operator_name: str,
         last_interaction: Optional[str] = None,
         days_since_contact: Optional[int] = None
     ) -> str:
         """
-        Generate follow-up email for WA Supply prospects.
+        Generate follow-up email for WA operator prospects.
 
         Args:
             contact_name: Name of the contact
-            company_name: Name of the company
+            operator_name: Name of the operator
             last_interaction: Description of last interaction
             days_since_contact: Number of days since last contact
 
         Returns:
             Email text
         """
-        subject = f"Following up - {company_name}"
+        subject = f"Following up - {operator_name}"
         greeting = f"Hi {contact_name.split()[0]}," if contact_name else "Hi there,"
 
         # Context based on last interaction
@@ -110,7 +115,7 @@ Would you be open to a quick conversation about potential partnership opportunit
 
 I know you're busy.{context}
 
-We're working on some exciting projects with tribal partners and I think {company_name} could be a great fit.
+We're building out our curated collection of nature experiences and I think {operator_name} would be a fantastic addition. The travellers we're connecting with are looking for exactly the kind of authentic experiences you offer.
 
 Do you have 15 minutes this week or next for a quick call?
 
@@ -158,9 +163,9 @@ Do you have 15 minutes this week or next for a quick call?
 
 {opening}
 
-I'm Todd with RTN. We run a Tribe Guide program that connects tribes with experienced professionals who can help them navigate economic development, governance, and business challenges.{project_line}
+I'm Todd, founder of Resort to Nature. We're building a network of Tribe Guides – content creators, travel professionals, and local experts who help curate and promote authentic nature experiences across Western Australia.{project_line}
 
-Your experience in {expertise_area} aligns well with what several of our tribal partners are looking for. Would you be interested in learning more about how you could contribute?
+Your experience in {expertise_area} aligns well with what we're building. Would you be interested in learning more about how you could be part of this?
 
 Happy to set up a quick call to discuss.
 
@@ -193,13 +198,13 @@ Happy to set up a quick call to discuss.
 
         need_line = ""
         if specific_need:
-            need_line = f"\n\nOne of our tribal partners just expressed a need for {specific_need}, and I immediately thought of you."
+            need_line = f"\n\nWe're currently looking for someone who can help with {specific_need}, and I immediately thought of you."
 
         body = f"""{greeting}
 
 Wanted to circle back on the Tribe Guide opportunity.{need_line}
 
-Your {expertise_area} background would make a real difference for tribes working to build their economic capacity. The time commitment is flexible and the work is meaningful.
+Your {expertise_area} background would be perfect for helping travellers discover authentic nature experiences in Western Australia. The time commitment is flexible and you'd be part of building something meaningful in sustainable tourism.
 
 Are you interested in exploring this further?
 
@@ -214,7 +219,7 @@ Are you interested in exploring this further?
         self,
         lead_name: str,
         common_ground: Optional[str] = None,
-        reason: str = "expand my network in tribal economic development"
+        reason: str = "expand my network in sustainable nature tourism"
     ) -> str:
         """
         Generate LinkedIn connection request message.
@@ -230,13 +235,13 @@ Are you interested in exploring this further?
         greeting = f"Hi {lead_name.split()[0]},"
 
         if common_ground:
-            message = f"{greeting} I noticed {common_ground}. I work with RTN helping tribes build economic opportunities. Would love to connect!"
+            message = f"{greeting} I noticed {common_ground}. I'm building Resort to Nature, connecting travellers with authentic WA nature experiences. Would love to connect!"
         else:
-            message = f"{greeting} I'm Todd with RTN. We support tribal economic development in WA. I'd love to connect and learn about your work!"
+            message = f"{greeting} I'm Todd, founder of Resort to Nature. We're curating authentic nature experiences in WA. I'd love to connect and learn about your work!"
 
         # Ensure message is under LinkedIn's 300 character limit
         if len(message) > 300:
-            message = f"Hi {lead_name.split()[0]}, I'm Todd with RTN working on tribal economic development. Would love to connect!"
+            message = f"Hi {lead_name.split()[0]}, I'm Todd with Resort to Nature, curating WA nature experiences. Would love to connect!"
 
         return message
 
@@ -263,7 +268,7 @@ Are you interested in exploring this further?
 
 Thanks for connecting!
 
-I work with RTN (Reclaim Tribal Nations) - we're building partnerships between Washington tribes and local businesses. {value_proposition}
+I'm founder of Resort to Nature – we're building a curated marketplace connecting travellers with authentic, sustainable nature experiences across Western Australia. {value_proposition}
 
 I'd love to learn more about {company} and explore if there are ways we could work together. Open to a quick call?
 
