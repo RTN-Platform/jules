@@ -10,11 +10,15 @@ import argparse
 from typing import Dict, Optional
 import yaml
 from pathlib import Path
+from dotenv import load_dotenv
 
 from clickup_api import ClickUpClient, ClickUpAPIError
 from research_parser import ResearchParser
 from email_templates import EmailTemplateGenerator
 from pipeline_reporter import PipelineReporter
+
+# Load environment variables from .env file
+load_dotenv()
 
 
 # Configure logging
@@ -130,7 +134,7 @@ class SupplyScoutAgent:
         """
         research_type = type(research).__name__
 
-        if research_type == "OperatorResearch":
+        if research_type in ["TourismOperatorResearch", "OperatorResearch"]:
             return self.clickup.create_wa_supply_task(
                 company_name=research.company_name,
                 contact_info=research.contact_info.__dict__,
@@ -140,7 +144,7 @@ class SupplyScoutAgent:
                 source=research.source
             )
 
-        elif research_type == "TribeGuideCandidate":
+        elif research_type in ["PartnershipGuideCandidate", "TribeGuideCandidate"]:
             return self.clickup.create_tribe_guide_task(
                 candidate_name=research.candidate_name,
                 contact_info=research.contact_info.__dict__,

@@ -298,11 +298,11 @@ class ClickUpClient:
             Created task data
         """
         list_id = self.config.get("clickup", {}).get("pipelines", {}).get(
-            "wa_supply", {}
+            "wa_tourism", {}
         ).get("list_id")
 
         if not list_id:
-            raise ValueError("WA Supply Pipeline list ID not configured")
+            raise ValueError("WA Tourism Pipeline list ID not configured")
 
         description = f"""
 **Company:** {company_name}
@@ -357,7 +357,7 @@ class ClickUpClient:
             Created task data
         """
         list_id = self.config.get("clickup", {}).get("pipelines", {}).get(
-            "tribe_guide", {}
+            "partnership_guide", {}
         ).get("list_id")
 
         if not list_id:
